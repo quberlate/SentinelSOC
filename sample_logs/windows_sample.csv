@@ -1,0 +1,8 @@
+timestamp,event_id,username,src_ip,hostname,message
+2026-12-30T10:00:00Z,4625,admin,192.0.2.20,WIN-SERVER,Failed login
+2026-12-30T10:01:00Z,4625,admin,192.0.2.20,WIN-SERVER,Failed login
+2026-12-30T10:02:00Z,4625,admin,192.0.2.20,WIN-SERVER,Failed login
+2026-12-30T10:03:00Z,4625,admin,192.0.2.20,WIN-SERVER,Failed login
+2026-12-30T10:04:00Z,4625,admin,192.0.2.20,WIN-SERVER,Failed login
+2026-12-30T10:05:00Z,4624,admin,192.0.2.20,WIN-SERVER,Successful login
+2026-12-30T10:06:00Z,4672,admin,192.0.2.20,WIN-SERVER,Special privileges assigned
