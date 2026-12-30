@@ -347,30 +347,99 @@ elif page == "Threats":
 
 # ===================== AI ANALYST =====================
 elif page == "AI Analyst":
-    hero("Investigation copilot", "AI SOC analyst", "Evidence-aware alert explanation and defensive investigation guidance.")
-    if not alerts:
-        st.info("Ingest logs first to create alerts for analysis.")
-    else:
-        choices = {f'{a["severity"]} · {a["title"]} · {a["alert_id"]}': a for a in alerts}
-        selected = st.selectbox("Select alert", list(choices))
-        alert = choices[selected]
-        st.markdown(f'<div class="panel"><span class="status {severity_class(alert["severity"])}">{alert["severity"]}</span>'
-                    f'<h3 style="margin:10px 0 4px">{alert["title"]}</h3>'
-                    f'<div class="mini-note">Rule: {alert["rule"]} · User: {alert["username"] or "Unknown"} · Source IP: {alert["src_ip"] or "Unknown"}</div>'
-                    f'<p style="margin-top:10px">{alert["description"]}</p></div>', unsafe_allow_html=True)
-        if st.button("✨ Analyze selected alert", type="primary"):
-            api_key, model = os.getenv("OPENAI_API_KEY", ""), os.getenv("OPENAI_MODEL", "")
-            try:
-                api_key = st.secrets.get("OPENAI_API_KEY", api_key)
-                model = st.secrets.get("OPENAI_MODEL", model)
-            except Exception:
-                pass
-            with st.spinner("Analyzing alert evidence..."):
-                st.session_state["ai_result"] = analyze_alert(alert, api_key=api_key, model=model or None)
-        if st.session_state.get("ai_result"):
-            st.markdown('<div class="panel">', unsafe_allow_html=True)
-            st.markdown(st.session_state["ai_result"])
-            st.markdown('</div>', unsafe_allow_html=True)
+    hero(
+        "Next-generation security intelligence",
+        "AI SOC analyst",
+        "An intelligent investigation layer is planned for a future release.",
+    )
+
+    st.markdown(
+        """
+        <div style="
+            background:linear-gradient(145deg,#14263d,#101b2c);
+            border:1px solid #315274;
+            border-radius:18px;
+            padding:34px 26px;
+            text-align:center;
+            margin:12px 0 18px 0;
+        ">
+            <div style="font-size:3rem;margin-bottom:10px">🧠</div>
+            <div style="
+                color:#83c7ff;
+                font-size:.7rem;
+                font-weight:800;
+                letter-spacing:.18em;
+                text-transform:uppercase;
+                margin-bottom:10px;
+            ">Coming Soon</div>
+            <div style="
+                color:#f2f7ff;
+                font-family:'Space Grotesk',sans-serif;
+                font-size:1.7rem;
+                font-weight:700;
+                margin-bottom:9px;
+            ">AI Intelligence Layer</div>
+            <div style="
+                color:#aebfd3;
+                max-width:650px;
+                margin:0 auto;
+                line-height:1.65;
+                font-size:.9rem;
+            ">
+                AI-powered alert investigation, threat explanations and
+                analyst recommendations are planned for a future release.
+                No API key or AI service is required in this version.
+            </div>
+            <div style="margin-top:20px">
+                <span style="
+                    display:inline-block;
+                    border:1px solid #286b59;
+                    background:#10372e;
+                    color:#79dfbd;
+                    padding:7px 13px;
+                    border-radius:30px;
+                    font-size:.72rem;
+                    font-weight:700;
+                ">● CORE SOC DETECTION ACTIVE</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("### Planned capabilities")
+    feature_cols = st.columns(2)
+    planned = [
+        ("🔎", "AI threat investigation", "Context-aware analysis of selected security alerts."),
+        ("📝", "Automated alert explanation", "Plain-language summaries of detection evidence."),
+        ("📋", "Intelligent incident summaries", "Investigation notes and incident timelines."),
+        ("🛡️", "Security recommendations", "Defensive next steps for analyst review."),
+    ]
+    for index, (symbol, title, description) in enumerate(planned):
+        with feature_cols[index % 2]:
+            st.markdown(
+                f"""
+                <div style="
+                    background:#111d2e;
+                    border:1px solid #293c55;
+                    border-radius:12px;
+                    padding:16px;
+                    min-height:125px;
+                    margin-bottom:12px;
+                ">
+                    <div style="font-size:1.25rem">{symbol}</div>
+                    <div style="color:#eaf2fc;font-weight:700;margin:7px 0 4px">{title}</div>
+                    <div style="color:#91a5bd;font-size:.8rem;line-height:1.5">{description}</div>
+                    <div style="color:#76bfff;font-size:.65rem;font-weight:800;letter-spacing:.1em;margin-top:10px">PLANNED</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    st.info(
+        "For now, use Threats and Incidents to review detections and record "
+        "analyst decisions. Rule-based detection works without an AI API key."
+    )
 
 
 # ===================== INCIDENTS =====================
