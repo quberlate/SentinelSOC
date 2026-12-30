@@ -1,41 +1,159 @@
-# SentinelSOC
+# 🛡️ SentinelSOC
+### Security Operations & Event Monitoring Platform
 
-AI-assisted SOC analytics demo for Windows and Linux security logs.
+**SentinelSOC** is a Python-based Security Operations Center (SOC) analytics dashboard built with Streamlit. It helps users ingest security logs, normalize events, identify suspicious activity, and manage detected incidents through a centralized interface.
 
-## Features
-- Upload Windows EVTX or CSV logs, Linux auth/syslog TXT/LOG or CSV, and JSON events.
-- Normalize events into a common schema.
-- Detect heuristic patterns: repeated failed logins, successful login after failures, and privileged activity.
-- Store events and alerts in SQLite.
-- Review and update incidents.
-- Optional AI alert explanations using the OpenAI API.
-- Export CSV and HTML reports.
+🌐 **Live Demo:** [sentinelsoc-pratham.streamlit.app](https://sentinelsoc-pratham.streamlit.app/)
 
-## Run locally
+📦 **GitHub Repository:** [quberlate/SentinelSOC](https://github.com/quberlate/SentinelSOC)
+
+---
+
+## 🚀 Features
+
+- **Multi-Format Log Ingestion** — Import Windows CSV/EVTX, Linux LOG/TXT/CSV, and JSON security logs.
+- **Event Normalization** — Convert imported log records into a consistent event format.
+- **Threat Detection** — Heuristic detection for:
+  - Brute-force login activity
+  - Successful login after repeated failures
+  - Suspicious privileged activity
+- **Security Dashboard** — View alert severity, detection activity, telemetry sources, and recent events.
+- **Incident Management** — Review and manage detected security incidents.
+- **SQLite Database** — Store normalized events and detection records locally.
+- **Reports & Exports** — Export security information in CSV and HTML formats.
+- **AI Analyst** — Coming Soon.
+
+---
+
+## 🧰 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application |
+| Streamlit | Interactive dashboard |
+| SQLite | Local event storage |
+| Pandas | Data processing |
+| Plotly | Dashboard visualizations |
+| Pytest | Testing |
+
+---
+
+## 📂 Project Structure
+
+```text
+SentinelSOC/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── sample_logs/
+├── tests/
+│
+├── src/
+│   ├── ingestion/
+│   ├── detection/
+│   ├── database/
+│   ├── analytics/
+│   ├── intelligence/
+│   └── reports/
+│
+└── data/
+```
+
+---
+
+## ⚙️ Installation & Local Setup
+
+**1. Clone the repository**
+
 ```bash
-python -m venv .venv
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+git clone https://github.com/quberlate/SentinelSOC.git
+cd SentinelSOC
 ```
 
-## Tests
+**2. Install dependencies**
+
 ```bash
-pytest -q
+py -m pip install -r requirements.txt
 ```
 
-## AI configuration
-Set `OPENAI_API_KEY` as an environment variable, or add it to `.streamlit/secrets.toml`:
-```toml
-OPENAI_API_KEY = "your_api_key_here"
-OPENAI_MODEL = "gpt-4.1-mini"
+**3. Run the application**
+
+```bash
+py -m streamlit run app.py
 ```
-Never commit API keys or real sensitive logs.
 
-## Sample data
-Use `sample_logs/linux_auth.log` and `sample_logs/windows_sample.csv` from the Log Ingestion page.
-Select Linux for the Linux log and Windows for the Windows CSV.
+**4. Open in browser**
 
-## Important limitations
-This is a learning/portfolio prototype, not an enterprise SIEM. Rules are heuristic and alerts need analyst validation. Uploaded logs are processed by the Streamlit server. Streamlit Cloud local files and SQLite are not durable storage; use managed database/object storage for production. The app does not collect logs directly from remote endpoints.
+```text
+http://localhost:8501
+```
+
+---
+
+## 🧪 Run Tests
+
+```bash
+py -m pytest -v
+```
+
+---
+
+## 🖥️ Dashboard Modules
+
+| Module | Description |
+|---|---|
+| Dashboard | Security overview and alert statistics |
+| Logs & Events | Import and inspect security logs |
+| Threats | Review detected suspicious activity |
+| AI Analyst | AI analysis interface — Coming Soon |
+| Incidents | Incident tracking and management |
+| Reports | Generate and export reports |
+| Settings | Application settings |
+
+---
+
+## ☁️ Deployment
+
+SentinelSOC is deployed using **Streamlit Community Cloud**.
+
+- Repository: `quberlate/SentinelSOC`
+- Branch: `main`
+- Main file: `app.py`
+
+🌐 **Live Application:** https://sentinelsoc-pratham.streamlit.app/
+
+---
+
+## 🔐 Security & Limitations
+
+- SentinelSOC is a defensive security analytics and learning project.
+- Detection rules are heuristic-based and may produce false positives or miss threats.
+- Alerts should be validated by a security analyst before taking action.
+- The current application is an upload-based prototype, not a continuously connected enterprise SIEM.
+- SQLite storage on hosted environments may not persist across restarts or redeployments.
+- AI Analyst functionality is currently marked as Coming Soon.
+
+---
+
+## 🎯 Project Goals
+
+- Understand SOC workflows and security event monitoring.
+- Practice Python-based log ingestion and normalization.
+- Build foundational threat detection logic.
+- Visualize security events and alerts.
+- Develop practical cybersecurity and blue-team skills.
+
+---
+
+## 👨‍💻 Author
+
+**Pratham**
+
+GitHub: [@quberlate](https://github.com/quberlate)
+
+---
+
+⭐ If you find this project interesting, consider starring the repository!
+
+**SentinelSOC — Monitor. Detect. Investigate.**
